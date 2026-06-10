@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Files</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="brand">🕵️ Mystery Files</div>
+        <div class="status">The Midnight Ledger</div> 
+        <button id="truthButton" class="time-button">
+            <span id="timeElement">Loading...</span>
+        </button>
+    </div>
+
+    <div class="desktop">
+        <div class="desktopIcon" data-window="caseWindow">
+            🗂️
+            <p>Case Files</p>
+        </div>
+        <div class="desktopIcon" data-window="suspectWindow">
+            🧾
+            <p>Suspects</p>
+        </div>
+        <div class="desktopIcon" data-window="evidenceWindow">
+            🔍
+            <p>Evidence</p>
+        </div>
+        <div class="desktopIcon" data-window="timelineWindow">
+            ⏱️
+            <p>Timeline</p>
+        </div>
+        <div class="desktopIcon" data-window="hintWindow">
+            🕯️
+            <p>Clue Board</p>
+        </div>
+    </div>
+
+    <div class="shadow-layer">
+        <div class="shadow-blob blob-one"></div>
+        <div class="shadow-blob blob-two"></div>
+        <div class="shadow-blob blob-three"></div>
+    </div>
+
+    <section class="hero-panel">
+        <div class="hero-content">
+            <p class="eyebrow">FOR INTERNAL REVIEW</p>
+            <h1>Inside the <strong>case file archive</strong>.</h1>
+            <p>A ledger vanished. A storm rolled in. Somewhere between the blackout, the wet footprints, and the broken glass, a hidden hand left its mark.</p>
+            <p>Every window in the archive seems to point toward a different face, and the truth only appears once the suspect focus shifts from the obvious theft to the hidden motive behind it. Use the <abbr title="Case File Number">CFN</abbr> windows to inspect suspects, evidence, and the timeline. A <dfn>motive</dfn> means little without a matching chain of events.</p>
+            <div class="hero-tags">
+                <span>Case 07</span>
+                <span>Classified</span>
+                <span>Evidence Pending</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="truth-panel" id="truthPanel">
+        <button class="truth-close" id="truthClose" aria-label="Close truth panel">✕</button>
+        <p id="truthPrompt">Search the clues on the page to uncover the hidden truth.</p>
+        <button id="truthConfirm">Reveal the Hidden Result</button>
+        <p class="truth-hint" id="truthHint">Inspect the suspects, evidence, and timeline to discover the answer.</p>
+        <p id="truthStory"></p>
+    </div>
+
+    <div class="window" id="caseWindow">
+        <div class="windowheader">
+            <span>🗂️ Case Files</span>
+            <div class="closebutton" data-close="caseWindow">✕</div>
+        </div>
+        <div class="windowcontent">
+            <div class="section-title">Current Brief</div>
+            <h2 id="caseTitle"></h2>
+            <p id="caseSummary"></p>
+            <div class="case-grid">
+                <div class="panel">
+                    <h3>Primary Lead</h3>
+                    <p id="caseLead"></p>
+                </div>
+                <div class="panel">
+                    <h3>Clue of the Night</h3>
+                    <p id="caseClue"></p>
+                </div>
+            </div>
+            <div class="theory-box">
+                <h3>Test Your Theory</h3>
+                <p id="theoryMessage">Select a suspect to test your conclusion.</p>
+                <div id="suspectButtons"></div>
+                <button id="solveButton">Reveal the Truth</button>
+            </div>
+            <div class="focus-panel">
+                <h3>Current Focus</h3>
+                <p id="focusStatus">No suspect selected yet.</p>
+                <p class="focus-note">Open the clue board to reveal the next lead.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="window" id="hintWindow">
+        <div class="windowheader">
+            <span>🕯️ Clue Board</span>
+            <div class="closebutton" data-close="hintWindow">✕</div>
+        </div>
+        <div class="windowcontent">
+            <div class="section-title">Investigation Notes</div>
+            <div class="hint-card">
+                <h3>Current Lead</h3>
+                <p id="hintText">Select a suspect first to begin the investigation.</p>
+                <button id="hintButton">Reveal Next Hint</button>
+            </div>
+            <div class="hint-card">
+                <h3>Story Shift</h3>
+                <p id="storyText">Select a suspect first and then reveal the next lead.</p>
+                <button id="storyButton">Advance Story</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="window" id="suspectWindow">
+        <div class="windowheader">
+            <span>🧾 Suspects</span>
+            <div class="closebutton" data-close="suspectWindow">✕</div>
+        </div>
+        <div class="windowcontent">
+            <div class="section-title">Known Associates</div>
+            <div id="suspectList"></div>
+        </div>
+    </div>
+
+    <div class="window" id="evidenceWindow">
+        <div class="windowheader">
+            <span>🔍 Evidence</span>
+            <div class="closebutton" data-close="evidenceWindow">✕</div>
+        </div>
+        <div class="windowcontent">
+            <div class="section-title">Collected Items</div>
+            <div id="evidenceList"></div>
+        </div>
+    </div>
+
+    <div class="window" id="timelineWindow">
+        <div class="windowheader">
+            <span>⏱️ Timeline</span>
+            <div class="closebutton" data-close="timelineWindow">✕</div>
+        </div>
+        <div class="windowcontent">
+            <div class="section-title">Night Order</div>
+            <div id="timelineList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
